@@ -255,7 +255,7 @@ const lastDay = new Date(SITE.updated + "T00:00:00Z");
 all.forEach((p, i) => {
   const d = new Date(lastDay);
   d.setUTCDate(d.getUTCDate() - (all.length - 1 - i));
-  p.date = d.toISOString().slice(0, 10);
+  if (p.slug !== "electric-practical-prepare-unfamiliar") p.date = d.toISOString().slice(0, 10);
   p.min = readMin(p.body);
 });
 all.reverse(); // 최신순
