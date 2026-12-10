@@ -42,7 +42,7 @@ const CATS = [
     color: "#10b981",
     desc: "기출 푸는 법, 암기법, 시험 당일 체크리스트까지. 바로 써먹는 공부 방법.",
     note: "",
-    posts: require("./content/expand.js")(require("./content/tips.js").concat(require("./content/plc_guides.js"), require("./content/elevator_guides.js"), require("./content/deep_guides.js"), require("./content/student_voice.js"), require("./content/scheduled.js"), require("./content/ai_era.js"), require("./content/exam_readiness.js"), require("./content/wrong_reason_2026_12_07.js"), require("./content/electric_drawing_questions_2026_12_08.js"), require("./content/cbt_reading_time_2026_12_09.js"))),
+    posts: require("./content/expand.js")(require("./content/tips.js").concat(require("./content/plc_guides.js"), require("./content/elevator_guides.js"), require("./content/deep_guides.js"), require("./content/student_voice.js"), require("./content/scheduled.js"), require("./content/ai_era.js"), require("./content/exam_readiness.js"), require("./content/wrong_reason_2026_12_07.js"), require("./content/electric_drawing_questions_2026_12_08.js"), require("./content/cbt_reading_time_2026_12_09.js"), require("./content/plc_simulation_2026_12_10.js"))),
   },
 ];
 
@@ -255,7 +255,7 @@ const lastDay = new Date(SITE.updated + "T00:00:00Z");
 all.forEach((p, i) => {
   const d = new Date(lastDay);
   d.setUTCDate(d.getUTCDate() - (all.length - 1 - i));
-  if (!["electric-practical-prepare-unfamiliar", "wrong-answer-reasons-study-note", "electric-practice-drawing-questions", "cbt-reading-and-time-plan"].includes(p.slug)) p.date = d.toISOString().slice(0, 10);
+  if (!["electric-practical-prepare-unfamiliar", "wrong-answer-reasons-study-note", "electric-practice-drawing-questions", "cbt-reading-and-time-plan", "plc-simulation-input-condition-output"].includes(p.slug)) p.date = d.toISOString().slice(0, 10);
   p.min = readMin(p.body);
 });
 all.reverse(); // 최신순
