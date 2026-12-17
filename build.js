@@ -42,7 +42,7 @@ const CATS = [
     color: "#10b981",
     desc: "기출 푸는 법, 암기법, 시험 당일 체크리스트까지. 바로 써먹는 공부 방법.",
     note: "",
-    posts: require("./content/expand.js")(require("./content/tips.js").concat(require("./content/plc_guides.js"), require("./content/elevator_guides.js"), require("./content/deep_guides.js"), require("./content/student_voice.js"), require("./content/scheduled.js"), require("./content/ai_era.js"), require("./content/exam_readiness.js"), require("./content/wrong_reason_2026_12_07.js"), require("./content/electric_drawing_questions_2026_12_08.js"), require("./content/cbt_reading_time_2026_12_09.js"), require("./content/plc_simulation_2026_12_10.js"), require("./content/school_schedule_replan_2026_12_11.js"), require("./content/video_ai_official_check_2026_12_14.js"), require("./content/exam_result_review_2026_12_15.js"))),
+    posts: require("./content/expand.js")(require("./content/tips.js").concat(require("./content/plc_guides.js"), require("./content/elevator_guides.js"), require("./content/deep_guides.js"), require("./content/student_voice.js"), require("./content/scheduled.js"), require("./content/ai_era.js"), require("./content/exam_readiness.js"), require("./content/wrong_reason_2026_12_07.js"), require("./content/electric_drawing_questions_2026_12_08.js"), require("./content/cbt_reading_time_2026_12_09.js"), require("./content/plc_simulation_2026_12_10.js"), require("./content/school_schedule_replan_2026_12_11.js"), require("./content/video_ai_official_check_2026_12_14.js"), require("./content/exam_result_review_2026_12_15.js"), require("./content/close_book_recall_2026_12_17.js"))),
   },
 ];
 
@@ -59,6 +59,11 @@ function renderBody(src) {
     const lines = b.split("\n").map((l) => l.trim()).filter(Boolean);
     if (!lines.length) continue;
 
+    if (lines.length === 1 && /^https?:\/\/[^\s<>"']+$/.test(lines[0])) {
+      const url = esc(lines[0]);
+      html += `<p><a href="${url}" rel="noopener noreferrer">${url}</a></p>\n`;
+      continue;
+    }
     if (lines.length === 1 && lines[0].startsWith("[[fig:")) {
       const m = lines[0].match(/^\[\[fig:([\w-]+)\|(.*)\]\]$/);
       const FX = require("./content/figs_extra.js");
@@ -89,7 +94,7 @@ function renderVisualCard(p) {
   const subtitles = {
     stories: "가상 사례로 보는 공부 과정과 시행착오",
     previews: "국가기술자격 출제기준 기반 핵심 분석 & 대표 기출",
-    tips: "단기간 합격률을 끌어올리는 현실적인 학습 가이드"
+    tips: "자신의 공부에 적용해 보는 학습 가이드"
   };
   const icon = icons[p.cat.slug] || "📘";
   const sub = subtitles[p.cat.slug] || p.desc;
@@ -255,7 +260,7 @@ const lastDay = new Date(SITE.updated + "T00:00:00Z");
 all.forEach((p, i) => {
   const d = new Date(lastDay);
   d.setUTCDate(d.getUTCDate() - (all.length - 1 - i));
-  if (!["electric-practical-prepare-unfamiliar", "wrong-answer-reasons-study-note", "electric-practice-drawing-questions", "cbt-reading-and-time-plan", "plc-simulation-input-condition-output", "replan-study-after-school-schedule", "compare-video-ai-with-official-exam-info", "review-exam-result-next-preparation"].includes(p.slug)) p.date = d.toISOString().slice(0, 10);
+  if (!["electric-practical-prepare-unfamiliar", "wrong-answer-reasons-study-note", "electric-practice-drawing-questions", "cbt-reading-and-time-plan", "plc-simulation-input-condition-output", "replan-study-after-school-schedule", "compare-video-ai-with-official-exam-info", "review-exam-result-next-preparation", "close-book-recall-study-practice"].includes(p.slug)) p.date = d.toISOString().slice(0, 10);
   p.min = readMin(p.body);
 });
 all.reverse(); // 최신순
